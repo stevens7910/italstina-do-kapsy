@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Star, SearchX, Sparkles, ArrowRight } from 'lucide-react';
 import { AppTab, CategoryId, FlashcardProgress } from './types/phrase';
 import { PHRASES } from './data/phrases';
+import { VOCABULARY } from './data/vocabulary';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useTheme } from './hooks/useTheme';
 import { useTTS } from './hooks/useTTS';
@@ -11,6 +12,7 @@ import { SearchAndFilters } from './components/SearchAndFilters';
 import { PhraseCard } from './components/PhraseCard';
 import { PronunciationModal } from './components/PronunciationModal';
 import { FlashcardsView } from './components/FlashcardsView';
+import { VocabularyView } from './components/VocabularyView';
 import { BottomNav } from './components/BottomNav';
 
 function normalizeText(value: string): string {
@@ -194,6 +196,10 @@ export function App() {
               </div>
             )}
           </div>
+        )}
+
+        {activeTab === 'slovicka' && (
+          <VocabularyView items={VOCABULARY} speakingId={speakingId} onSpeak={speak} />
         )}
 
         {activeTab === 'oblibene' && (

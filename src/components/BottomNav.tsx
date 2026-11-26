@@ -1,4 +1,4 @@
-import { MessageSquareText, Star, Layers } from 'lucide-react';
+import { MessageSquareText, BookA, Star, Layers } from 'lucide-react';
 import { AppTab } from '../types/phrase';
 
 interface BottomNavProps {
@@ -10,16 +10,17 @@ interface BottomNavProps {
 export function BottomNav({ activeTab, onChangeTab, favoritesCount }: BottomNavProps) {
   const tabs: { id: AppTab; label: string; icon: typeof MessageSquareText; badge?: number }[] = [
     { id: 'fraze', label: 'Fráze', icon: MessageSquareText },
-    { id: 'oblibene', label: 'Moje taháky', icon: Star, badge: favoritesCount },
+    { id: 'slovicka', label: 'Slovíčka', icon: BookA },
+    { id: 'oblibene', label: 'Taháky', icon: Star, badge: favoritesCount },
     { id: 'karticky', label: 'Kartičky', icon: Layers },
   ];
 
   return (
     <nav
       aria-label="Hlavní navigace"
-      className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200/80 bg-white/95 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-950/95"
+      className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-950/95"
     >
-      <div className="mx-auto grid max-w-md grid-cols-3 gap-1.5">
+      <div className="mx-auto grid max-w-lg grid-cols-4 gap-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;

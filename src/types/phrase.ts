@@ -20,7 +20,15 @@ export interface PronunciationRule {
   exampleCs: string;
 }
 
-export type AppTab = 'fraze' | 'oblibene' | 'karticky';
+export interface VocabItem {
+  id: string;
+  category: CategoryId;
+  cs: string;
+  it: string;
+  phonetic: string;
+}
+
+export type AppTab = 'fraze' | 'slovicka' | 'oblibene' | 'karticky';
 
 export type SpeechSpeed = 1 | 0.75;
 
