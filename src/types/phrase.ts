@@ -28,7 +28,18 @@ export interface VocabItem {
   phonetic: string;
 }
 
-export type AppTab = 'fraze' | 'slovicka' | 'oblibene' | 'karticky';
+export type TipTag = 'pozor' | 'usetris' | 'zvyky';
+
+export interface PracticalTip {
+  id: string;
+  category: CategoryId;
+  tag: TipTag;
+  title: string;
+  summary: string;
+  highlight?: string;
+}
+
+export type AppTab = 'fraze' | 'slovicka' | 'tipy' | 'oblibene' | 'karticky';
 
 export type SpeechSpeed = 1 | 0.75;
 
