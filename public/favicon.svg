@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f766e" />
+  <!-- Italian tricolor ribbon at top -->
+  <rect x="76" y="76" width="120" height="36" rx="12" fill="#16a34a" />
+  <rect x="196" y="76" width="120" height="36" fill="#ffffff" />
+  <rect x="316" y="76" width="120" height="36" rx="12" fill="#dc2626" />
+  <!-- Stylized Alpine peaks -->
+  <path d="M96 384 L212 184 L284 300 L336 228 L416 384 Z" fill="#ffffff" opacity="0.95" />
+  <path d="M212 184 L176 246 L212 232 L248 246 Z" fill="#99f6e4" />
+  <!-- Speech/Pocket pill -->
+  <rect x="128" y="408" width="256" height="28" rx="14" fill="#ccfbf1" opacity="0.9" />
+</svg>
