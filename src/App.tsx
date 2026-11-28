@@ -4,6 +4,7 @@ import { AppTab, CategoryId, FlashcardProgress } from './types/phrase';
 import { PHRASES } from './data/phrases';
 import { VOCABULARY } from './data/vocabulary';
 import { PRACTICAL_TIPS } from './data/tips';
+import { ALL_ENGLISH_ITEMS } from './data/english';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useTheme } from './hooks/useTheme';
 import { useTTS } from './hooks/useTTS';
@@ -15,6 +16,7 @@ import { PronunciationModal } from './components/PronunciationModal';
 import { FlashcardsView } from './components/FlashcardsView';
 import { VocabularyView } from './components/VocabularyView';
 import { TipsView } from './components/TipsView';
+import { EnglishView } from './components/EnglishView';
 import { BottomNav } from './components/BottomNav';
 
 function normalizeText(value: string): string {
@@ -26,7 +28,7 @@ function normalizeText(value: string): string {
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const { canSpeak, noItalianVoice, speakingId, speed, setSpeed, speak, stop } = useTTS();
+  const { canSpeak, noItalianVoice, speakingId, speed, setSpeed, speak, speakEnglish, stop } = useTTS();
 
   const [activeTab, setActiveTab] = useState<AppTab>('fraze');
   const [searchQuery, setSearchQuery] = useState('');
@@ -101,6 +103,10 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenPronunciation={() => setIsPronunciationOpen(true)}
+        isEnglishActive={activeTab === 'anglictina'}
+        onToggleEnglish={() =>
+          handleChangeTab(activeTab === 'anglictina' ? 'fraze' : 'anglictina')
+        }
         canSpeak={canSpeak}
         speed={speed}
         onChangeSpeed={setSpeed}
@@ -205,6 +211,14 @@ export function App() {
         )}
 
         {activeTab === 'tipy' && <TipsView tips={PRACTICAL_TIPS} />}
+
+        {activeTab === 'anglictina' && (
+          <EnglishView
+            items={ALL_ENGLISH_ITEMS}
+            speakingId={speakingId}
+            onSpeakEnglish={speakEnglish}
+          />
+        )}
 
         {activeTab === 'oblibene' && (
           <div className="space-y-4">

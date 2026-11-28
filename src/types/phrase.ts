@@ -39,7 +39,25 @@ export interface PracticalTip {
   highlight?: string;
 }
 
-export type AppTab = 'fraze' | 'slovicka' | 'tipy' | 'oblibene' | 'karticky';
+export type EnglishGroupId =
+  | 'cislovky'
+  | 'zakladni'
+  | 'slovesa'
+  | 'pridavna'
+  | 'cas'
+  | 'jidlo'
+  | 'cestovani'
+  | 'nouze';
+
+export interface EnglishItem {
+  id: string;
+  group: EnglishGroupId;
+  en: string;
+  cs: string;
+  phonetic: string;
+}
+
+export type AppTab = 'fraze' | 'slovicka' | 'tipy' | 'oblibene' | 'karticky' | 'anglictina';
 
 export type SpeechSpeed = 1 | 0.75;
 

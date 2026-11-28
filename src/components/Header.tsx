@@ -1,4 +1,4 @@
-import { BookOpen, Moon, Sun, Turtle, Zap } from 'lucide-react';
+import { BookOpen, Moon, Sun, Turtle, Zap, Languages } from 'lucide-react';
 import { SpeechSpeed } from '../types/phrase';
 import { ThemeMode } from '../hooks/useTheme';
 
@@ -6,6 +6,8 @@ interface HeaderProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenPronunciation: () => void;
+  isEnglishActive: boolean;
+  onToggleEnglish: () => void;
   canSpeak: boolean;
   speed: SpeechSpeed;
   onChangeSpeed: (speed: SpeechSpeed) => void;
@@ -15,6 +17,8 @@ export function Header({
   theme,
   onToggleTheme,
   onOpenPronunciation,
+  isEnglishActive,
+  onToggleEnglish,
   canSpeak,
   speed,
   onChangeSpeed,
@@ -26,14 +30,14 @@ export function Header({
         <div className="flex min-w-0 items-center gap-2.5">
           <div
             aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 overflow-hidden rounded-2xl border border-slate-200 shadow-xs dark:border-slate-700"
+            className="flex h-9 w-9 shrink-0 overflow-hidden rounded-2xl border border-slate-200 shadow-xs sm:h-10 sm:w-10 dark:border-slate-700"
           >
             <div className="flex-1 bg-emerald-500" />
             <div className="flex-1 bg-white" />
             <div className="flex-1 bg-rose-500" />
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-base font-black tracking-tight text-slate-900 sm:text-lg dark:text-white">
+            <h1 className="truncate text-sm font-black tracking-tight text-slate-900 sm:text-lg dark:text-white">
               Italština do kapsy
             </h1>
             <p className="truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -43,7 +47,7 @@ export function Header({
         </div>
 
         {/* Right Controls */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           {canSpeak && (
             <button
               type="button"
@@ -54,7 +58,7 @@ export function Header({
                   : 'Normální rychlost (1.0×) – klepněte pro pomalý poslech'
               }
               aria-label={`Rychlost čtení: ${speed === 1 ? 'normální 1.0x' : 'pomalu 0.75x'}`}
-              className={`inline-flex items-center gap-1.5 rounded-2xl border-2 px-2.5 py-2 text-xs font-extrabold transition-all active:scale-95 ${
+              className={`inline-flex items-center gap-1 rounded-2xl border-2 px-2 py-2 text-xs font-extrabold transition-all active:scale-95 sm:px-2.5 ${
                 speed === 0.75
                   ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500/70 dark:bg-emerald-950/60 dark:text-emerald-300'
                   : 'border-slate-200 bg-slate-100/80 text-slate-700 hover:bg-slate-200/70 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
@@ -69,13 +73,31 @@ export function Header({
             </button>
           )}
 
+          {/* English Section Button */}
+          <button
+            type="button"
+            onClick={onToggleEnglish}
+            aria-pressed={isEnglishActive}
+            title="Základní angličtina (číslovky + 250 slovíček)"
+            className={`inline-flex items-center gap-1 rounded-2xl border-b-[3px] px-2.5 py-2 text-xs font-extrabold transition-all active:translate-y-[2px] active:border-b-0 sm:px-3 ${
+              isEnglishActive
+                ? 'border-indigo-900 bg-indigo-600 text-white shadow-xs'
+                : 'border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-200 dark:hover:bg-indigo-900/70'
+            }`}
+          >
+            <Languages className="h-4 w-4" />
+            <span>EN</span>
+          </button>
+
+          {/* Italian Pronunciation Guide */}
           <button
             type="button"
             onClick={onOpenPronunciation}
-            className="inline-flex items-center gap-1.5 rounded-2xl border-b-[3px] border-teal-900 bg-teal-600 px-3 py-2 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-teal-500 active:translate-y-[2px] active:border-b-0 dark:border-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+            title="Tahák italské výslovnosti"
+            className="inline-flex items-center gap-1 rounded-2xl border-b-[3px] border-teal-900 bg-teal-600 px-2.5 py-2 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-teal-500 active:translate-y-[2px] active:border-b-0 sm:px-3"
           >
             <BookOpen className="h-4 w-4" />
-            <span className="hidden xs:inline sm:inline">Výslovnost</span>
+            <span className="hidden sm:inline">Výslovnost</span>
           </button>
 
           <button
