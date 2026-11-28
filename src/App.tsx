@@ -4,7 +4,6 @@ import { AppTab, CategoryId, FlashcardProgress } from './types/phrase';
 import { PHRASES } from './data/phrases';
 import { VOCABULARY } from './data/vocabulary';
 import { PRACTICAL_TIPS } from './data/tips';
-import { ALL_ENGLISH_ITEMS } from './data/english';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useTheme } from './hooks/useTheme';
 import { useTTS } from './hooks/useTTS';
@@ -16,7 +15,6 @@ import { PronunciationModal } from './components/PronunciationModal';
 import { FlashcardsView } from './components/FlashcardsView';
 import { VocabularyView } from './components/VocabularyView';
 import { TipsView } from './components/TipsView';
-import { EnglishView } from './components/EnglishView';
 import { BottomNav } from './components/BottomNav';
 
 function normalizeText(value: string): string {
@@ -28,7 +26,7 @@ function normalizeText(value: string): string {
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const { canSpeak, noItalianVoice, speakingId, speed, setSpeed, speak, speakEnglish, stop } = useTTS();
+  const { canSpeak, noItalianVoice, speakingId, speed, setSpeed, speak, stop } = useTTS();
 
   const [activeTab, setActiveTab] = useState<AppTab>('fraze');
   const [searchQuery, setSearchQuery] = useState('');
@@ -103,10 +101,6 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenPronunciation={() => setIsPronunciationOpen(true)}
-        isEnglishActive={activeTab === 'anglictina'}
-        onToggleEnglish={() =>
-          handleChangeTab(activeTab === 'anglictina' ? 'fraze' : 'anglictina')
-        }
         canSpeak={canSpeak}
         speed={speed}
         onChangeSpeed={setSpeed}
@@ -117,7 +111,6 @@ export function App() {
       <main className="mx-auto max-w-3xl px-4 pt-4">
         {activeTab === 'fraze' && (
           <div className="space-y-4">
-            {/* Compact Language-App Readiness Card */}
             {!searchQuery && (
               <section className="rounded-3xl bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 p-4 text-white shadow-md sm:p-5 dark:from-teal-900 dark:via-teal-800 dark:to-emerald-900">
                 <div className="flex items-center justify-between gap-3">
@@ -145,7 +138,9 @@ export function App() {
                   <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-black/20 p-0.5">
                     <div
                       className="h-full rounded-full bg-white transition-all duration-500"
-                      style={{ width: `${Math.max(readinessPct, flashcardProgress.knownIds.length > 0 ? 6 : 0)}%` }}
+                      style={{
+                        width: `${Math.max(readinessPct, flashcardProgress.knownIds.length > 0 ? 6 : 0)}%`,
+                      }}
                     />
                   </div>
                   <span className="text-xs font-black">{readinessPct} %</span>
@@ -211,14 +206,6 @@ export function App() {
         )}
 
         {activeTab === 'tipy' && <TipsView tips={PRACTICAL_TIPS} />}
-
-        {activeTab === 'anglictina' && (
-          <EnglishView
-            items={ALL_ENGLISH_ITEMS}
-            speakingId={speakingId}
-            onSpeakEnglish={speakEnglish}
-          />
-        )}
 
         {activeTab === 'oblibene' && (
           <div className="space-y-4">

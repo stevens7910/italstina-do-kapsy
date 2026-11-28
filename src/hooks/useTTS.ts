@@ -9,7 +9,6 @@ interface UseTTSResult {
   speed: SpeechSpeed;
   setSpeed: (speed: SpeechSpeed) => void;
   speak: (id: string, text: string) => void;
-  speakEnglish: (id: string, text: string) => void;
   stop: () => void;
 }
 
@@ -30,7 +29,6 @@ export function useTTS(): UseTTSResult {
     setSpeakingId(null);
   }, []);
 
-  // Update playback speed immediately if audio is currently playing
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.playbackRate = speed;
@@ -43,8 +41,8 @@ export function useTTS(): UseTTSResult {
     };
   }, [stop]);
 
-  const speakWithWebSpeech = useCallback(
-    (id: string, text: string, lang: 'it-IT' | 'en-US') => {
+  const speakWithWebSpeechFallback = useCallback(
+    (id: string, text: string) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
         setSpeakingId(null);
         return;
@@ -57,16 +55,15 @@ export function useTTS(): UseTTSResult {
         .trim();
 
       const utterance = new SpeechSynthesisUtterance(cleanedText);
-      utterance.lang = lang;
+      utterance.lang = 'it-IT';
       utterance.rate = speed;
 
       const voices = window.speechSynthesis.getVoices();
-      const prefix = lang.slice(0, 2).toLowerCase();
-      const matchedVoice =
-        voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
-        voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
-      if (matchedVoice) {
-        utterance.voice = matchedVoice;
+      const italianVoice =
+        voices.find((v) => v.lang.toLowerCase() === 'it-it') ||
+        voices.find((v) => v.lang.toLowerCase().startsWith('it'));
+      if (italianVoice) {
+        utterance.voice = italianVoice;
       }
 
       utterance.onstart = () => setSpeakingId(id);
@@ -105,30 +102,17 @@ export function useTTS(): UseTTSResult {
         if (audioRef.current === audio) {
           audioRef.current = null;
         }
-        speakWithWebSpeech(id, text, 'it-IT');
+        speakWithWebSpeechFallback(id, text);
       };
 
       audio.play().catch(() => {
         if (audioRef.current === audio) {
           audioRef.current = null;
         }
-        speakWithWebSpeech(id, text, 'it-IT');
+        speakWithWebSpeechFallback(id, text);
       });
     },
-    [speakingId, speed, stop, speakWithWebSpeech]
-  );
-
-  const speakEnglish = useCallback(
-    (id: string, text: string) => {
-      if (speakingId === id) {
-        stop();
-        return;
-      }
-      stop();
-      setSpeakingId(id);
-      speakWithWebSpeech(id, text, 'en-US');
-    },
-    [speakingId, stop, speakWithWebSpeech]
+    [speakingId, speed, stop, speakWithWebSpeechFallback]
   );
 
   return {
@@ -138,7 +122,6 @@ export function useTTS(): UseTTSResult {
     speed,
     setSpeed,
     speak,
-    speakEnglish,
     stop,
   };
 }

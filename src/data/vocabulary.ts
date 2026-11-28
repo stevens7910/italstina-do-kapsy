@@ -1,8 +1,233 @@
-import { VocabItem } from '../types/phrase';
+import { VocabGroupId, VocabItem } from '../types/phrase';
+
+export interface VocabGroupMeta {
+  id: VocabGroupId;
+  label: string;
+  shortLabel: string;
+}
+
+export const VOCAB_GROUPS: VocabGroupMeta[] = [
+  { id: 'cislovky', label: 'Základní číslovky', shortLabel: 'Číslovky' },
+  { id: 'zakladni', label: 'Základy & zdvořilost', shortLabel: 'Základy' },
+  { id: 'slovesa', label: 'Nejpoužívanější slovesa', shortLabel: 'Slovesa' },
+  { id: 'pridavna', label: 'Vlastnosti & protiklady', shortLabel: 'Vlastnosti' },
+  { id: 'cas', label: 'Čas, dny & kalendář', shortLabel: 'Čas & dny' },
+  { id: 'restaurace', label: 'Restaurace & Kavárna', shortLabel: 'Restaurace' },
+  { id: 'hory', label: 'Hory & Ubytování', shortLabel: 'Hory' },
+  { id: 'auto', label: 'Cesta autem', shortLabel: 'Auto' },
+];
 
 export const VOCABULARY: VocabItem[] = [
   // ============================================================================
-  // RESTAURACE & KAVÁRNA (34 slovíček)
+  // 1. ZÁKLADNÍ ČÍSLOVKY (38 položek)
+  // ============================================================================
+  { id: 'voc-n-00', category: 'cislovky', cs: '0 (nula)', it: 'zero', phonetic: '[DZÉ-ro]' },
+  { id: 'voc-n-01', category: 'cislovky', cs: '1 (jedna)', it: 'uno', phonetic: '[Ú-no]' },
+  { id: 'voc-n-02', category: 'cislovky', cs: '2 (dva)', it: 'due', phonetic: '[DÚ-e]' },
+  { id: 'voc-n-03', category: 'cislovky', cs: '3 (tři)', it: 'tre', phonetic: '[tre]' },
+  { id: 'voc-n-04', category: 'cislovky', cs: '4 (čtyři)', it: 'quattro', phonetic: '[KVÁT-tro]' },
+  { id: 'voc-n-05', category: 'cislovky', cs: '5 (pět)', it: 'cinque', phonetic: '[ČÍN-kve]' },
+  { id: 'voc-n-06', category: 'cislovky', cs: '6 (šest)', it: 'sei', phonetic: '[sej]' },
+  { id: 'voc-n-07', category: 'cislovky', cs: '7 (sedm)', it: 'sette', phonetic: '[SÉT-te]' },
+  { id: 'voc-n-08', category: 'cislovky', cs: '8 (osm)', it: 'otto', phonetic: '[ÓT-to]' },
+  { id: 'voc-n-09', category: 'cislovky', cs: '9 (devět)', it: 'nove', phonetic: '[NÓ-ve]' },
+  { id: 'voc-n-10', category: 'cislovky', cs: '10 (deset)', it: 'dieci', phonetic: '[DJÉ-či]' },
+  { id: 'voc-n-11', category: 'cislovky', cs: '11 (jedenáct)', it: 'undici', phonetic: '[ÚN-di-či]' },
+  { id: 'voc-n-12', category: 'cislovky', cs: '12 (dvanáct)', it: 'dodici', phonetic: '[DÓ-di-či]' },
+  { id: 'voc-n-13', category: 'cislovky', cs: '13 (třináct)', it: 'tredici', phonetic: '[TRÉ-di-či]' },
+  { id: 'voc-n-14', category: 'cislovky', cs: '14 (čtrnáct)', it: 'quattordici', phonetic: '[kvat-TÓR-di-či]' },
+  { id: 'voc-n-15', category: 'cislovky', cs: '15 (patnáct)', it: 'quindici', phonetic: '[KVÍN-di-či]' },
+  { id: 'voc-n-16', category: 'cislovky', cs: '16 (šestnáct)', it: 'sedici', phonetic: '[SÉ-di-či]' },
+  { id: 'voc-n-17', category: 'cislovky', cs: '17 (sedmnáct)', it: 'diciassette', phonetic: '[di-čas-SÉT-te]' },
+  { id: 'voc-n-18', category: 'cislovky', cs: '18 (osmnáct)', it: 'diciotto', phonetic: '[di-ČÓT-to]' },
+  { id: 'voc-n-19', category: 'cislovky', cs: '19 (devatenáct)', it: 'diciannove', phonetic: '[di-čan-NÓ-ve]' },
+  { id: 'voc-n-20', category: 'cislovky', cs: '20 (dvacet)', it: 'venti', phonetic: '[VÉN-ti]' },
+  { id: 'voc-n-21', category: 'cislovky', cs: '21 (dvacet jedna)', it: 'ventuno', phonetic: '[ven-TÚ-no]' },
+  { id: 'voc-n-22', category: 'cislovky', cs: '30 (třicet)', it: 'trenta', phonetic: '[TRÉN-ta]' },
+  { id: 'voc-n-23', category: 'cislovky', cs: '40 (čtyřicet)', it: 'quaranta', phonetic: '[kva-RÁN-ta]' },
+  { id: 'voc-n-24', category: 'cislovky', cs: '50 (padesát)', it: 'cinquanta', phonetic: '[čin-KVÁN-ta]' },
+  { id: 'voc-n-25', category: 'cislovky', cs: '60 (šedesát)', it: 'sessanta', phonetic: '[ses-SÁN-ta]' },
+  { id: 'voc-n-26', category: 'cislovky', cs: '70 (sedmdesát)', it: 'settanta', phonetic: '[set-TÁN-ta]' },
+  { id: 'voc-n-27', category: 'cislovky', cs: '80 (osmdesát)', it: 'ottanta', phonetic: '[ot-TÁN-ta]' },
+  { id: 'voc-n-28', category: 'cislovky', cs: '90 (devadesát)', it: 'novanta', phonetic: '[no-VÁN-ta]' },
+  { id: 'voc-n-29', category: 'cislovky', cs: '100 (sto)', it: 'cento', phonetic: '[ČÉN-to]' },
+  { id: 'voc-n-30', category: 'cislovky', cs: '200 (dvě stě)', it: 'duecento', phonetic: '[du-e-ČÉN-to]' },
+  { id: 'voc-n-31', category: 'cislovky', cs: '500 (pět set)', it: 'cinquecento', phonetic: '[čin-kve-ČÉN-to]' },
+  { id: 'voc-n-32', category: 'cislovky', cs: '1 000 (tisíc)', it: 'mille', phonetic: '[MÍL-le]' },
+  { id: 'voc-n-33', category: 'cislovky', cs: 'první', it: 'primo', phonetic: '[PRÍ-mo]' },
+  { id: 'voc-n-34', category: 'cislovky', cs: 'druhý', it: 'secondo', phonetic: '[se-KÓN-do]' },
+  { id: 'voc-n-35', category: 'cislovky', cs: 'třetí', it: 'terzo', phonetic: '[TÉR-co]' },
+  { id: 'voc-n-36', category: 'cislovky', cs: 'polovina / půl', it: 'mezzo', phonetic: '[MÉ-dzo]' },
+  { id: 'voc-n-37', category: 'cislovky', cs: 'čtvrt / čtvrtina', it: 'un quarto', phonetic: '[un KVÁR-to]' },
+
+  // ============================================================================
+  // 2. ZÁKLADY & ZDVOŘILOST (35 slovíček)
+  // ============================================================================
+  { id: 'voc-z-01', category: 'zakladni', cs: 'ahoj / čau', it: 'ciao', phonetic: '[ČA-o]' },
+  { id: 'voc-z-02', category: 'zakladni', cs: 'dobrý den', it: 'buongiorno', phonetic: '[bvon-DŽOR-no]' },
+  { id: 'voc-z-03', category: 'zakladni', cs: 'dobrý večer', it: 'buonasera', phonetic: '[bvo-na-SÉ-ra]' },
+  { id: 'voc-z-04', category: 'zakladni', cs: 'dobrou noc', it: 'buonanotte', phonetic: '[bvo-na-NÓT-te]' },
+  { id: 'voc-z-05', category: 'zakladni', cs: 'na shledanou', it: 'arrivederci', phonetic: '[ar-ri-ve-DÉR-či]' },
+  { id: 'voc-z-06', category: 'zakladni', cs: 'ano', it: 'sì', phonetic: '[si]' },
+  { id: 'voc-z-07', category: 'zakladni', cs: 'ne', it: 'no', phonetic: '[no]' },
+  { id: 'voc-z-08', category: 'zakladni', cs: 'prosím (při žádosti)', it: 'per favore', phonetic: '[per fa-VO-re]' },
+  { id: 'voc-z-09', category: 'zakladni', cs: 'děkuji', it: 'grazie', phonetic: '[GRÁ-cje]' },
+  { id: 'voc-z-10', category: 'zakladni', cs: 'není zač / prosím', it: 'prego', phonetic: '[PRÉ-go]' },
+  { id: 'voc-z-11', category: 'zakladni', cs: 'promiňte (vykání)', it: 'scusi', phonetic: '[SKÚ-zi]' },
+  { id: 'voc-z-12', category: 'zakladni', cs: 'promiň (tykání)', it: 'scusa', phonetic: '[SKÚ-za]' },
+  { id: 'voc-z-13', category: 'zakladni', cs: 'je mi líto', it: 'mi dispiace', phonetic: '[mi dis-PJÁ-če]' },
+  { id: 'voc-z-14', category: 'zakladni', cs: 'já', it: 'io', phonetic: '[Í-o]' },
+  { id: 'voc-z-15', category: 'zakladni', cs: 'ty', it: 'tu', phonetic: '[tu]' },
+  { id: 'voc-z-16', category: 'zakladni', cs: 'on', it: 'lui', phonetic: '[LÚ-i]' },
+  { id: 'voc-z-17', category: 'zakladni', cs: 'ona', it: 'lei', phonetic: '[lej]' },
+  { id: 'voc-z-18', category: 'zakladni', cs: 'my', it: 'noi', phonetic: '[noj]' },
+  { id: 'voc-z-19', category: 'zakladni', cs: 'vy', it: 'voi', phonetic: '[voj]' },
+  { id: 'voc-z-20', category: 'zakladni', cs: 'oni / ony', it: 'loro', phonetic: '[LÓ-ro]' },
+  { id: 'voc-z-21', category: 'zakladni', cs: 'tento / tohle', it: 'questo', phonetic: '[KVÉS-to]' },
+  { id: 'voc-z-22', category: 'zakladni', cs: 'tamten / tamto', it: 'quello', phonetic: '[KVÉL-lo]' },
+  { id: 'voc-z-23', category: 'zakladni', cs: 'tady / zde', it: 'qui', phonetic: '[kvi]' },
+  { id: 'voc-z-24', category: 'zakladni', cs: 'tam', it: 'lì', phonetic: '[li]' },
+  { id: 'voc-z-25', category: 'zakladni', cs: 'co', it: 'cosa', phonetic: '[KÓ-za]' },
+  { id: 'voc-z-26', category: 'zakladni', cs: 'kde / kam', it: 'dove', phonetic: '[DÓ-ve]' },
+  { id: 'voc-z-27', category: 'zakladni', cs: 'kdy', it: 'quando', phonetic: '[KVÁN-do]' },
+  { id: 'voc-z-28', category: 'zakladni', cs: 'kdo', it: 'chi', phonetic: '[ki]' },
+  { id: 'voc-z-29', category: 'zakladni', cs: 'proč / protože', it: 'perché', phonetic: '[per-KÉ]' },
+  { id: 'voc-z-30', category: 'zakladni', cs: 'jak', it: 'come', phonetic: '[KÓ-me]' },
+  { id: 'voc-z-31', category: 'zakladni', cs: 'kolik', it: 'quanto', phonetic: '[KVÁN-to]' },
+  { id: 'voc-z-32', category: 'zakladni', cs: 'a', it: 'e', phonetic: '[e]' },
+  { id: 'voc-z-33', category: 'zakladni', cs: 'ale', it: 'ma', phonetic: '[ma]' },
+  { id: 'voc-z-34', category: 'zakladni', cs: 's / se', it: 'con', phonetic: '[kon]' },
+  { id: 'voc-z-35', category: 'zakladni', cs: 'bez', it: 'senza', phonetic: '[SÉN-ca]' },
+
+  // ============================================================================
+  // 3. NEJPOUŽÍVANĚJŠÍ SLOVESA (45 slovíček)
+  // ============================================================================
+  { id: 'voc-s-01', category: 'slovesa', cs: 'být', it: 'essere', phonetic: '[ÉS-se-re]' },
+  { id: 'voc-s-02', category: 'slovesa', cs: 'mít', it: 'avere', phonetic: '[a-VÉ-re]' },
+  { id: 'voc-s-03', category: 'slovesa', cs: 'dělat', it: 'fare', phonetic: '[FÁ-re]' },
+  { id: 'voc-s-04', category: 'slovesa', cs: 'jít / jet', it: 'andare', phonetic: '[an-DÁ-re]' },
+  { id: 'voc-s-05', category: 'slovesa', cs: 'přijít / přijet', it: 'venire', phonetic: '[ve-NÍ-re]' },
+  { id: 'voc-s-06', category: 'slovesa', cs: 'chtít', it: 'volere', phonetic: '[vo-LÉ-re]' },
+  { id: 'voc-s-07', category: 'slovesa', cs: 'moci / smět', it: 'potere', phonetic: '[po-TÉ-re]' },
+  { id: 'voc-s-08', category: 'slovesa', cs: 'muset', it: 'dovere', phonetic: '[do-VÉ-re]' },
+  { id: 'voc-s-09', category: 'slovesa', cs: 'vědět / umět', it: 'sapere', phonetic: '[sa-PÉ-re]' },
+  { id: 'voc-s-10', category: 'slovesa', cs: 'rozumět', it: 'capire', phonetic: '[ka-PÍ-re]' },
+  { id: 'voc-s-11', category: 'slovesa', cs: 'mluvit', it: 'parlare', phonetic: '[par-LÁ-re]' },
+  { id: 'voc-s-12', category: 'slovesa', cs: 'říct', it: 'dire', phonetic: '[DÍ-re]' },
+  { id: 'voc-s-13', category: 'slovesa', cs: 'ptát se / požádat', it: 'chiedere', phonetic: '[KJÉ-de-re]' },
+  { id: 'voc-s-14', category: 'slovesa', cs: 'odpovědět', it: 'rispondere', phonetic: '[ris-PÓN-de-re]' },
+  { id: 'voc-s-15', category: 'slovesa', cs: 'vidět', it: 'vedere', phonetic: '[ve-DÉ-re]' },
+  { id: 'voc-s-16', category: 'slovesa', cs: 'dívat se', it: 'guardare', phonetic: '[gvar-DÁ-re]' },
+  { id: 'voc-s-17', category: 'slovesa', cs: 'slyšet / cítit', it: 'sentire', phonetic: '[sen-TÍ-re]' },
+  { id: 'voc-s-18', category: 'slovesa', cs: 'jíst', it: 'mangiare', phonetic: '[man-DŽÁ-re]' },
+  { id: 'voc-s-19', category: 'slovesa', cs: 'pít', it: 'bere', phonetic: '[BÉ-re]' },
+  { id: 'voc-s-20', category: 'slovesa', cs: 'objednat si', it: 'ordinare', phonetic: '[or-di-NÁ-re]' },
+  { id: 'voc-s-21', category: 'slovesa', cs: 'vzít / dát si', it: 'prendere', phonetic: '[PRÉN-de-re]' },
+  { id: 'voc-s-22', category: 'slovesa', cs: 'platit', it: 'pagare', phonetic: '[pa-GÁ-re]' },
+  { id: 'voc-s-23', category: 'slovesa', cs: 'koupit', it: 'comprare', phonetic: '[kom-PRÁ-re]' },
+  { id: 'voc-s-24', category: 'slovesa', cs: 'stát (cena)', it: 'costare', phonetic: '[kos-TÁ-re]' },
+  { id: 'voc-s-25', category: 'slovesa', cs: 'dát', it: 'dare', phonetic: '[DÁ-re]' },
+  { id: 'voc-s-26', category: 'slovesa', cs: 'hledat', it: 'cercare', phonetic: '[čer-KÁ-re]' },
+  { id: 'voc-s-27', category: 'slovesa', cs: 'najít', it: 'trovare', phonetic: '[tro-VÁ-re]' },
+  { id: 'voc-s-28', category: 'slovesa', cs: 'ztratit', it: 'perdere', phonetic: '[PÉR-de-re]' },
+  { id: 'voc-s-29', category: 'slovesa', cs: 'pomoci', it: 'aiutare', phonetic: '[a-ju-TÁ-re]' },
+  { id: 'voc-s-30', category: 'slovesa', cs: 'zavolat', it: 'chiamare', phonetic: '[kja-MÁ-re]' },
+  { id: 'voc-s-31', category: 'slovesa', cs: 'čekat', it: 'aspettare', phonetic: '[as-pet-TÁ-re]' },
+  { id: 'voc-s-32', category: 'slovesa', cs: 'zastavit se', it: 'fermarsi', phonetic: '[fer-MÁR-si]' },
+  { id: 'voc-s-33', category: 'slovesa', cs: 'odjet / vyrazit', it: 'partire', phonetic: '[par-TÍ-re]' },
+  { id: 'voc-s-34', category: 'slovesa', cs: 'přijet / dorazit', it: 'arrivare', phonetic: '[ar-ri-VÁ-re]' },
+  { id: 'voc-s-35', category: 'slovesa', cs: 'vrátit se', it: 'tornare', phonetic: '[tor-NÁ-re]' },
+  { id: 'voc-s-36', category: 'slovesa', cs: 'otevřít', it: 'aprire', phonetic: '[a-PRÍ-re]' },
+  { id: 'voc-s-37', category: 'slovesa', cs: 'zavřít', it: 'chiudere', phonetic: '[KJÚ-de-re]' },
+  { id: 'voc-s-38', category: 'slovesa', cs: 'řídit (auto)', it: 'guidare', phonetic: '[gvi-DÁ-re]' },
+  { id: 'voc-s-39', category: 'slovesa', cs: 'parkovat', it: 'parcheggiare', phonetic: '[par-ke-DŽÁ-re]' },
+  { id: 'voc-s-40', category: 'slovesa', cs: 'lyžovat', it: 'sciare', phonetic: '[ši-Á-re]' },
+  { id: 'voc-s-41', category: 'slovesa', cs: 'spát', it: 'dormire', phonetic: '[dor-MÍ-re]' },
+  { id: 'voc-s-42', category: 'slovesa', cs: 'rezervovat', it: 'prenotare', phonetic: '[pre-no-TÁ-re]' },
+  { id: 'voc-s-43', category: 'slovesa', cs: 'fungovat', it: 'funzionare', phonetic: '[fun-cjo-NÁ-re]' },
+  { id: 'voc-s-44', category: 'slovesa', cs: 'líbit se', it: 'piacere', phonetic: '[pja-ČÉ-re]' },
+  { id: 'voc-s-45', category: 'slovesa', cs: 'potřebovat', it: 'avere bisogno', phonetic: '[a-VÉ-re bi-ZÓ-ňo]' },
+
+  // ============================================================================
+  // 4. VLASTNOSTI & PROTIKLADY (35 slovíček)
+  // ============================================================================
+  { id: 'voc-p-01', category: 'pridavna', cs: 'dobrý', it: 'buono', phonetic: '[BVÓ-no]' },
+  { id: 'voc-p-02', category: 'pridavna', cs: 'špatný', it: 'cattivo', phonetic: '[kat-TÍ-vo]' },
+  { id: 'voc-p-03', category: 'pridavna', cs: 'krásný / hezký', it: 'bello', phonetic: '[BÉL-lo]' },
+  { id: 'voc-p-04', category: 'pridavna', cs: 'velký', it: 'grande', phonetic: '[GRÁN-de]' },
+  { id: 'voc-p-05', category: 'pridavna', cs: 'malý', it: 'piccolo', phonetic: '[PÍK-ko-lo]' },
+  { id: 'voc-p-06', category: 'pridavna', cs: 'dlouhý', it: 'lungo', phonetic: '[LÚN-go]' },
+  { id: 'voc-p-07', category: 'pridavna', cs: 'krátký', it: 'corto', phonetic: '[KÓR-to]' },
+  { id: 'voc-p-08', category: 'pridavna', cs: 'vysoký', it: 'alto', phonetic: '[ÁL-to]' },
+  { id: 'voc-p-09', category: 'pridavna', cs: 'nízký', it: 'basso', phonetic: '[BÁS-so]' },
+  { id: 'voc-p-10', category: 'pridavna', cs: 'nový', it: 'nuovo', phonetic: '[NVÓ-vo]' },
+  { id: 'voc-p-11', category: 'pridavna', cs: 'starý', it: 'vecchio', phonetic: '[VÉK-kjo]' },
+  { id: 'voc-p-12', category: 'pridavna', cs: 'drahý', it: 'caro', phonetic: '[KÁ-ro]' },
+  { id: 'voc-p-13', category: 'pridavna', cs: 'levný', it: 'economico', phonetic: '[e-ko-NÓ-mi-ko]' },
+  { id: 'voc-p-14', category: 'pridavna', cs: 'zdarma', it: 'gratis', phonetic: '[GRÁ-tis]' },
+  { id: 'voc-p-15', category: 'pridavna', cs: 'volný', it: 'libero', phonetic: '[LÍ-be-ro]' },
+  { id: 'voc-p-16', category: 'pridavna', cs: 'obsazený', it: 'occupato', phonetic: '[ok-ku-PÁ-to]' },
+  { id: 'voc-p-17', category: 'pridavna', cs: 'plný', it: 'pieno', phonetic: '[PJÉ-no]' },
+  { id: 'voc-p-18', category: 'pridavna', cs: 'prázdný', it: 'vuoto', phonetic: '[VVÓ-to]' },
+  { id: 'voc-p-19', category: 'pridavna', cs: 'otevřený', it: 'aperto', phonetic: '[a-PÉR-to]' },
+  { id: 'voc-p-20', category: 'pridavna', cs: 'zavřený', it: 'chiuso', phonetic: '[KJÚ-zo]' },
+  { id: 'voc-p-21', category: 'pridavna', cs: 'rychlý', it: 'veloce', phonetic: '[ve-LÓ-če]' },
+  { id: 'voc-p-22', category: 'pridavna', cs: 'pomalý', it: 'lento', phonetic: '[LÉN-to]' },
+  { id: 'voc-p-23', category: 'pridavna', cs: 'blízko', it: 'vicino', phonetic: '[vi-ČÍ-no]' },
+  { id: 'voc-p-24', category: 'pridavna', cs: 'daleko', it: 'lontano', phonetic: '[lon-TÁ-no]' },
+  { id: 'voc-p-25', category: 'pridavna', cs: 'snadný', it: 'facile', phonetic: '[FÁ-či-le]' },
+  { id: 'voc-p-26', category: 'pridavna', cs: 'těžký / obtížný', it: 'difficile', phonetic: '[dif-FÍ-či-le]' },
+  { id: 'voc-p-27', category: 'pridavna', cs: 'čistý', it: 'pulito', phonetic: '[pu-LÍ-to]' },
+  { id: 'voc-p-28', category: 'pridavna', cs: 'špinavý', it: 'sporco', phonetic: '[SPÓR-ko]' },
+  { id: 'voc-p-29', category: 'pridavna', cs: 'bezpečný', it: 'sicuro', phonetic: '[si-KÚ-ro]' },
+  { id: 'voc-p-30', category: 'pridavna', cs: 'nebezpečný', it: 'pericoloso', phonetic: '[pe-ri-ko-LÓ-zo]' },
+  { id: 'voc-p-31', category: 'pridavna', cs: 'připravený / hotový', it: 'pronto', phonetic: '[PRÓN-to]' },
+  { id: 'voc-p-32', category: 'pridavna', cs: 'unavený', it: 'stanco', phonetic: '[STÁN-ko]' },
+  { id: 'voc-p-33', category: 'pridavna', cs: 'důležitý', it: 'importante', phonetic: '[im-por-TÁN-te]' },
+  { id: 'voc-p-34', category: 'pridavna', cs: 'správný', it: 'giusto', phonetic: '[DŽÚS-to]' },
+  { id: 'voc-p-35', category: 'pridavna', cs: 'jiný / další', it: 'altro', phonetic: '[ÁL-tro]' },
+
+  // ============================================================================
+  // 5. ČAS, DNY & KALENDÁŘ (35 slovíček)
+  // ============================================================================
+  { id: 'voc-c-01', category: 'cas', cs: 'čas / počasí', it: 'il tempo', phonetic: '[il TÉM-po]' },
+  { id: 'voc-c-02', category: 'cas', cs: 'teď / nyní', it: 'adesso', phonetic: '[a-DÉS-so]' },
+  { id: 'voc-c-03', category: 'cas', cs: 'hned / okamžitě', it: 'subito', phonetic: '[SÚ-bi-to]' },
+  { id: 'voc-c-04', category: 'cas', cs: 'dříve / předtím', it: 'prima', phonetic: '[PRÍ-ma]' },
+  { id: 'voc-c-05', category: 'cas', cs: 'později / potom', it: 'dopo', phonetic: '[DÓ-po]' },
+  { id: 'voc-c-06', category: 'cas', cs: 'vždy', it: 'sempre', phonetic: '[SÉM-pre]' },
+  { id: 'voc-c-07', category: 'cas', cs: 'nikdy', it: 'mai', phonetic: '[maj]' },
+  { id: 'voc-c-08', category: 'cas', cs: 'dnes', it: 'oggi', phonetic: '[ÓD-dži]' },
+  { id: 'voc-c-09', category: 'cas', cs: 'zítra', it: 'domani', phonetic: '[do-MÁ-ni]' },
+  { id: 'voc-c-10', category: 'cas', cs: 'včera', it: 'ieri', phonetic: '[JÉ-ri]' },
+  { id: 'voc-c-11', category: 'cas', cs: 'ráno / dopoledne', it: 'la mattina', phonetic: '[la mat-TÍ-na]' },
+  { id: 'voc-c-12', category: 'cas', cs: 'odpoledne', it: 'il pomeriggio', phonetic: '[il po-me-RÍD-džo]' },
+  { id: 'voc-c-13', category: 'cas', cs: 'večer', it: 'la sera', phonetic: '[la SÉ-ra]' },
+  { id: 'voc-c-14', category: 'cas', cs: 'noc', it: 'la notte', phonetic: '[la NÓT-te]' },
+  { id: 'voc-c-15', category: 'cas', cs: 'den', it: 'il giorno', phonetic: '[il DŽÓR-no]' },
+  { id: 'voc-c-16', category: 'cas', cs: 'týden', it: 'la settimana', phonetic: '[la set-ti-MÁ-na]' },
+  { id: 'voc-c-17', category: 'cas', cs: 'víkend', it: 'il fine settimana', phonetic: '[il FÍ-ne set-ti-MÁ-na]' },
+  { id: 'voc-c-18', category: 'cas', cs: 'měsíc', it: 'il mese', phonetic: '[il MÉ-ze]' },
+  { id: 'voc-c-19', category: 'cas', cs: 'rok', it: 'l’anno', phonetic: '[LÁN-no]' },
+  { id: 'voc-c-20', category: 'cas', cs: 'hodina', it: 'l’ora', phonetic: '[LÓ-ra]' },
+  { id: 'voc-c-21', category: 'cas', cs: 'minuta', it: 'il minuto', phonetic: '[il mi-NÚ-to]' },
+  { id: 'voc-c-22', category: 'cas', cs: 'brzo / časně', it: 'presto', phonetic: '[PRÉS-to]' },
+  { id: 'voc-c-23', category: 'cas', cs: 'pozdě', it: 'tardi', phonetic: '[TÁR-di]' },
+  { id: 'voc-c-24', category: 'cas', cs: 'pondělí', it: 'lunedì', phonetic: '[lu-ne-DÍ]' },
+  { id: 'voc-c-25', category: 'cas', cs: 'úterý', it: 'martedì', phonetic: '[mar-te-DÍ]' },
+  { id: 'voc-c-26', category: 'cas', cs: 'středa', it: 'mercoledì', phonetic: '[mer-ko-le-DÍ]' },
+  { id: 'voc-c-27', category: 'cas', cs: 'čtvrtek', it: 'giovedì', phonetic: '[džo-ve-DÍ]' },
+  { id: 'voc-c-28', category: 'cas', cs: 'pátek', it: 'venerdì', phonetic: '[ve-ner-DÍ]' },
+  { id: 'voc-c-29', category: 'cas', cs: 'sobota', it: 'sabato', phonetic: '[SÁ-ba-to]' },
+  { id: 'voc-c-30', category: 'cas', cs: 'neděle', it: 'domenica', phonetic: '[do-MÉ-ni-ka]' },
+  { id: 'voc-c-31', category: 'cas', cs: 'zima (období)', it: 'l’inverno', phonetic: '[lin-VÉR-no]' },
+  { id: 'voc-c-32', category: 'cas', cs: 'léto', it: 'l’estate', phonetic: '[les-TÁ-te]' },
+  { id: 'voc-c-33', category: 'cas', cs: 'peníze', it: 'i soldi', phonetic: '[i SÓL-di]' },
+  { id: 'voc-c-34', category: 'cas', cs: 'hotovost', it: 'contanti', phonetic: '[kon-TÁN-ti]' },
+  { id: 'voc-c-35', category: 'cas', cs: 'platební karta', it: 'la carta', phonetic: '[la KÁR-ta]' },
+
+  // ============================================================================
+  // 6. RESTAURACE & KAVÁRNA (34 slovíček)
   // ============================================================================
   { id: 'voc-r-01', category: 'restaurace', cs: 'stůl', it: 'il tavolo', phonetic: '[il TÁ-vo-lo]' },
   { id: 'voc-r-02', category: 'restaurace', cs: 'číšník', it: 'il cameriere', phonetic: '[il ka-me-RJÉ-re]' },
@@ -40,7 +265,7 @@ export const VOCABULARY: VocabItem[] = [
   { id: 'voc-r-34', category: 'restaurace', cs: 'nůž', it: 'il coltello', phonetic: '[il kol-TÉL-lo]' },
 
   // ============================================================================
-  // HORY, LYŽOVÁNÍ & UBYTOVÁNÍ (34 slovíček)
+  // 7. HORY, LYŽOVÁNÍ & UBYTOVÁNÍ (34 slovíček)
   // ============================================================================
   { id: 'voc-h-01', category: 'hory', cs: 'hora / hory', it: 'la montagna', phonetic: '[la mon-TÁ-ňa]' },
   { id: 'voc-h-02', category: 'hory', cs: 'sníh', it: 'la neve', phonetic: '[la NÉ-ve]' },
@@ -78,7 +303,7 @@ export const VOCABULARY: VocabItem[] = [
   { id: 'voc-h-34', category: 'hory', cs: 'bolest', it: 'il dolore', phonetic: '[il do-LÓ-re]' },
 
   // ============================================================================
-  // CESTA AUTEM PO ITÁLII (34 slovíček)
+  // 8. CESTA AUTEM PO ITÁLII (34 slovíček)
   // ============================================================================
   { id: 'voc-a-01', category: 'auto', cs: 'auto', it: 'la macchina', phonetic: '[la MAK-ki-na]' },
   { id: 'voc-a-02', category: 'auto', cs: 'dálnice', it: 'l’autostrada', phonetic: '[lau-to-STRÁ-da]' },
