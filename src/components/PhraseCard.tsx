@@ -2,6 +2,7 @@ import {
   Star,
   Volume2,
   Lightbulb,
+  MessagesSquare,
   UtensilsCrossed,
   MountainSnow,
   Car,
@@ -22,6 +23,12 @@ interface PhraseCardProps {
 }
 
 const CATEGORY_STYLES = {
+  zaklady: {
+    icon: MessagesSquare,
+    stripe: 'bg-emerald-500',
+    pill: 'bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800/70',
+    playBtn: 'border-emerald-800 bg-emerald-600 hover:bg-emerald-500 text-white',
+  },
   restaurace: {
     icon: UtensilsCrossed,
     stripe: 'bg-amber-500',

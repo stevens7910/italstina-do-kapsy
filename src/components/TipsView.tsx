@@ -9,7 +9,7 @@ import {
   LayoutGrid,
   Sparkles,
 } from 'lucide-react';
-import { CategoryId, PracticalTip, TipTag } from '../types/phrase';
+import { TripCategoryId, PracticalTip, TipTag } from '../types/phrase';
 import { CATEGORIES } from '../data/phrases';
 
 interface TipsViewProps {
@@ -62,8 +62,11 @@ const CATEGORY_ICONS = {
 };
 
 export function TipsView({ tips }: TipsViewProps) {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<TripCategoryId | 'all'>('all');
   const [selectedTag, setSelectedTag] = useState<TipTag | 'all'>('all');
+  const tripCategories = CATEGORIES.filter(
+    (c): c is (typeof CATEGORIES)[number] & { id: TripCategoryId } => c.id !== 'zaklady'
+  );
 
   const filtered = useMemo(() => {
     return tips.filter((tip) => {
@@ -104,7 +107,7 @@ export function TipsView({ tips }: TipsViewProps) {
           <span>Vše ({tips.length})</span>
         </button>
 
-        {CATEGORIES.map((cat) => {
+        {tripCategories.map((cat) => {
           const Icon = CATEGORY_ICONS[cat.id];
           const count = tips.filter((t) => t.category === cat.id).length;
           const active = selectedCategory === cat.id;

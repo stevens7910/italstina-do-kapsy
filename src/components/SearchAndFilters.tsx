@@ -1,4 +1,4 @@
-import { Search, X, UtensilsCrossed, MountainSnow, Car } from 'lucide-react';
+import { Search, X, MessagesSquare, UtensilsCrossed, MountainSnow, Car } from 'lucide-react';
 import { CategoryId } from '../types/phrase';
 import { CATEGORIES, PHRASES } from '../data/phrases';
 
@@ -15,6 +15,12 @@ interface SearchAndFiltersProps {
 }
 
 const CATEGORY_CARDS = {
+  zaklady: {
+    icon: MessagesSquare,
+    iconBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300',
+    activeBorder: 'border-emerald-500 bg-emerald-50/70 dark:border-emerald-500 dark:bg-emerald-950/40',
+    barFill: 'bg-emerald-500',
+  },
   restaurace: {
     icon: UtensilsCrossed,
     iconBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950/80 dark:text-amber-300',
@@ -74,7 +80,7 @@ export function SearchAndFilters({
       </div>
 
       {/* Interactive Category Course Tiles */}
-      <div className="grid grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {CATEGORIES.map((cat) => {
           const style = CATEGORY_CARDS[cat.id];
           const Icon = style.icon;

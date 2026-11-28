@@ -1,4 +1,5 @@
-export type CategoryId = 'restaurace' | 'hory' | 'auto';
+export type TripCategoryId = 'restaurace' | 'hory' | 'auto';
+export type CategoryId = 'zaklady' | TripCategoryId;
 
 export interface Phrase {
   id: string;
@@ -42,7 +43,7 @@ export type TipTag = 'pozor' | 'usetris' | 'zvyky';
 
 export interface PracticalTip {
   id: string;
-  category: CategoryId;
+  category: TripCategoryId;
   tag: TipTag;
   title: string;
   summary: string;
